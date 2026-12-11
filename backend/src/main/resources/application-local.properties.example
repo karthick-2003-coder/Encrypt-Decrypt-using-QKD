@@ -1,0 +1,5 @@
+# Copy this file to application-local.properties and fill in your own values.
+# The real file is private and is never uploaded to GitHub.
+
+spring.datasource.password=your_mysql_password
+jwt.secret=a_long_random_text_of_at_least_32_characters

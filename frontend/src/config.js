@@ -1,0 +1,1 @@
+export const APP_NAME = "Encrypt-Decrypt-using-QKD";
