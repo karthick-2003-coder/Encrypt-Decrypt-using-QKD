@@ -3,3 +3,12 @@ target/
 .idea/
 *.log
 src/main/resources/application-local.properties
+
+# Private configuration
+application-local.properties
+.env
+.env.local
+
+# Build files
+target/
+node_modules/
