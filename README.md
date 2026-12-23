@@ -1,100 +1,190 @@
-# Encrypt-Decrypt-using-QKD
+# 🔐 Quantum Secure Chat — QKD Simulator
 
-A full-stack web app that encrypts and decrypts **messages and images** with a key produced by a **BB84 quantum key distribution simulation**. Keys can be shared as text, as a file, or as a QR code.
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-green)
+![React](https://img.shields.io/badge/React-Frontend-blue)
+![MySQL](https://img.shields.io/badge/MySQL-Database-blue)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> This is a software simulation for learning. It does not use quantum hardware and is not a replacement for real-world cryptography.
+## 📖 Overview
 
-## Features
+Quantum Secure Chat is an open-source, full-stack
+educational application that demonstrates Quantum
+Key Distribution (QKD) using the BB84 protocol.
 
-- Register and log in (passwords hashed with BCrypt, login with JWT)
-- **Messages:** encrypt a text message, get the encrypted text, the shared key and a QR code of the key, then decrypt it again
-- **Images:** encrypt a picture into coloured noise and decrypt it back with the key (PNG, JPEG, WebP, BMP, GIF)
-- Download the key as a text file and the QR code as a PNG
-- Sender and Receiver panels that follow the Alice and Bob story of BB84
+The project helps students, developers, and
+cybersecurity enthusiasts understand quantum
+key generation and message encryption through
+an interactive web application.
 
-## How it works
+## 🌐 Live Demo
 
-1. For every round, Alice picks a random bit and a random basis. Bob measures it with his own random basis.
-2. When both bases match, Bob reads the bit correctly. When they differ, his result is a random guess.
-3. Alice and Bob compare bases only and keep the matching rounds (sifting). About half of the rounds are kept.
-4. The kept bits form the shared key. The data is XOR-ed with the key (one key bit for every data bit).
-5. Messages are returned as Base64 text. Images are encrypted pixel by pixel (R, G, B values) and returned as a PNG.
+[Launch Application](https://encrypt-decrypt-using-qkd.vercel.app)
 
-## Tech stack
+## ✨ Features
 
-| Part | Technology |
-|---|---|
-| Frontend | React, Vite |
-| Backend | Java 21, Spring Boot, Spring Security, Spring Data JPA (Hibernate) |
-| Database | MySQL |
-| Auth | JWT, BCrypt |
-| QR codes | ZXing |
-| Images | Java ImageIO (WebP and CMYK JPEG through TwelveMonkeys) |
+- User registration and authentication
+- JWT-based authentication
+- BCrypt password hashing
+- BB84 Quantum Key Distribution simulation
+- Random bit and basis generation
+- Quantum key sifting
+- XOR-based message encryption and decryption
+- Base64 encoding
+- QR code support
+- Responsive web interface
 
-## API
+## 🛠️ Technology Stack
 
-| Method | URL | What it does |
-|---|---|---|
-| POST | `/api/auth/register` | Create an account |
-| POST | `/api/auth/login` | Log in and get a JWT |
-| GET | `/api/me` | Show the logged-in user (needs a token) |
-| POST | `/api/chat/encrypt` | Make a key with BB84 and encrypt a message |
-| POST | `/api/chat/decrypt` | Decrypt a message with its key |
-| POST | `/api/qr` | Make a QR code PNG of a key |
-| POST | `/api/image/encrypt` | Encrypt a picture |
-| POST | `/api/image/decrypt` | Decrypt a picture |
+### Frontend
 
-All URLs except `/api/auth/**` need the header `Authorization: Bearer <token>`.
+- React.js
+- Vite
+- JavaScript
+- CSS
 
-## Run it on your computer
+### Backend
 
-You need: Java 21, Maven, MySQL, and Node.js.
+- Java 21
+- Spring Boot 3
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- JWT
+- Maven
+- ZXing
 
-**1. Backend**
+### Database
 
-1. Start MySQL. The app creates a database named `lockchat` by itself.
-2. In `backend/src/main/resources`, copy `application-local.properties.example` to a new file named `application-local.properties`.
-3. Open it and fill in your MySQL password and a long random text for `jwt.secret` (at least 32 characters).
-4. Run:
+- MySQL — Local development
+- TiDB Cloud — Production
 
+### Deployment
+
+- Vercel — Frontend
+- Render — Backend
+- TiDB Cloud — Database
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Spring Boot REST API]
+    C --> D[JWT Authentication]
+    C --> E[BB84 QKD Simulator]
+    E --> F[Encryption and Decryption]
+    C --> G[(MySQL / TiDB)]
 ```
-cd backend
-mvn spring-boot:run
+
+## ⚙️ Prerequisites
+
+- Java JDK 21
+- Node.js and npm
+- Maven
+- MySQL
+- Git
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/karthick-2003-coder/Encrypt-Decrypt-using-QKD.git
 ```
 
-The API runs on http://localhost:8080.
+Navigate to the project directory:
 
-**2. Frontend**
-
+```bash
+cd Encrypt-Decrypt-using-QKD
 ```
-cd frontend
+
+Configure the database connection and JWT secret
+using local environment variables.
+
+Install the frontend dependencies and start the
+Vite development server from the frontend directory:
+
+```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173, register an account, and log in.
+Start the Spring Boot application from the
+backend directory:
 
-## Project structure
-
-```
-Encrypt-Decrypt-using-QKD
-├── backend    Spring Boot API (controller, service, repository, security)
-└── frontend   React app (pages, components, api.js)
+```bash
+mvn spring-boot:run
 ```
 
-## Limits and notes
+Never commit database passwords, JWT secrets,
+or other sensitive credentials.
 
-- It is a simulation: there is no eavesdropper (Eve) and the key is shown to the user instead of travelling over a quantum channel.
-- The key is as long as the data and must be used only once. A new key is made for every encryption.
-- Pictures over about 2 million pixels are resized before encryption, so the decrypted picture has the resized size.
-- Decrypting a picture needs the encrypted **PNG** made by this app.
+## 🎓 Educational Purpose
 
-## Ideas for later
+This project is designed for:
 
-- Simulate an eavesdropper and detect her by comparing a sample of the key bits
-- Save message history per user in MySQL
-- Add automated tests
+- Computer Science students
+- Cybersecurity learners
+- Quantum computing enthusiasts
+- Java full-stack developers
+- Academic demonstrations
 
-## Author
+## ⚠️ Security Disclaimer
 
-Karthick
+This application is an educational simulation
+of the BB84 Quantum Key Distribution protocol.
+
+It does not use real quantum hardware or a
+physical quantum communication channel.
+
+The XOR-based encryption implementation is
+intended for demonstration purposes and is
+not suitable for production-grade security
+or protecting sensitive information.
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+You can contribute by:
+
+- Reporting bugs
+- Improving documentation
+- Adding automated tests
+- Suggesting new features
+- Improving the QKD simulation
+- Enhancing accessibility and usability
+
+Please open an issue or submit a pull request.
+
+## 🗺️ Roadmap
+
+- [ ] Automated unit and integration tests
+- [ ] GitHub Actions CI workflow
+- [ ] Interactive BB84 visualization
+- [ ] Eavesdropping simulation
+- [ ] Improved API documentation
+- [ ] Additional educational examples
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Karthick P**
+
+Java Full Stack Developer
+
+[GitHub](https://github.com/karthick-2003-coder)
+
+[Portfolio](https://karthick-portfolio-ochre-kappa.vercel.app/)
+
+---
+
+⭐ If you find this project useful, consider
+giving it a star and contributing to its development.
