@@ -6,6 +6,8 @@
 ![MySQL](https://img.shields.io/badge/MySQL-Database-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+![Release](https://img.shields.io/github/v/release/karthick-2003-coder/Encrypt-Decrypt-using-QKD)
+![CI](https://github.com/karthick-2003-coder/Encrypt-Decrypt-using-QKD/actions/workflows/ci.yml/badge.svg)
 
 ## 📖 Overview
 
